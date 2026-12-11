@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In $P(\\mathbb T^2)$ (anchored maps $\\{0,1\\}\\to\\mathbb T$), the set $X=\\{(0,\\pi/3),(0,\\pi),(0,5\\pi/3)\\}$ has $3$ points and is a uniformly weighted two-design (defined as in c1 with $d=2$). Every uniformly weighted two-design in $P(\\mathbb T^2)$ has at least $d(d-1)+1=3$ points, so $X$ has minimal size. $X$ is a coset of a subgroup but is not itself a subgroup, since it does not contain $0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Complex\n\n/-- $e^{i\\theta}$ for $\\theta \\in \\mathbb T = \\mathbb R/(2\\pi\\mathbb Z)$. -/\nnoncomputable def ePhase (θ : Real.Angle) : ℂ := (Real.Angle.toCircle θ : ℂ)\n\n/-- Eq. (moment) of the note: a nonempty finite set `X` of phase functions is a uniformly\nweighted projective toric two-design. -/\ndef IsDesign2 {ι : Type} [Fintype ι] [DecidableEq ι] (X : Finset (ι → Real.Angle)) : Prop :=\n  X.Nonempty ∧ ∀ a₁ a₂ b₁ b₂ : ι,\n    (1 / (X.card : ℂ)) * ∑ φ ∈ X, ePhase (φ a₁ + φ a₂ - φ b₁ - φ b₂) =\n      if ({a₁, a₂} : Multiset ι) = {b₁, b₂} then 1 else 0\n\n/-- `X` is (the carrier of) an additive subgroup of the torus of phase functions. -/\ndef IsSubgroupSet {ι : Type} (X : Finset (ι → Real.Angle)) : Prop :=\n  ∃ H : AddSubgroup (ι → Real.Angle), (H : Set (ι → Real.Angle)) = ↑X\n\n/-- `X` is a coset $H + a$ of an additive subgroup $H$. -/\ndef IsCosetSet {ι : Type} (X : Finset (ι → Real.Angle)) : Prop :=\n  ∃ H : AddSubgroup (ι → Real.Angle), ∃ a : ι → Real.Angle,\n    (fun h => h + a) '' (H : Set (ι → Real.Angle)) = ↑X\n\nopen Classical in\n/-- The three points $(0,\\pi/3), (0,\\pi), (0,5\\pi/3)$ of $P(\\mathbb T^2)$. -/\nnoncomputable def X3 : Finset (Fin 2 → Real.Angle) :=\n  {![0, ((Real.pi / 3 : ℝ) : Real.Angle)], ![0, ((Real.pi : ℝ) : Real.Angle)],\n    ![0, ((5 * Real.pi / 3 : ℝ) : Real.Angle)]}\n\ndef wishpool_target_prop : Prop :=\n  X3.card = 3 ∧\n  IsDesign2 X3 ∧\n  -- minimal size: every uniformly weighted two-design in $P(\\mathbb T^2)$ has at least 3 points\n  (∀ Y : Finset (Fin 2 → Real.Angle), (∀ φ ∈ Y, φ 0 = 0) → IsDesign2 Y → 3 ≤ Y.card) ∧\n  IsCosetSet X3 ∧\n  ¬ IsSubgroupSet X3\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bf69f4de782cda1739c50e0cbc8979992a3e125f",
+  "reading": {
+    "en": {
+      "contribution": "The note checks directly that the three points form a two-design. Its cardinality equals the cited lower bound, so it is of minimal size, and zero is absent, so it is not a subgroup. It is a coset of a subgroup.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The lower bound, namely the product of the dimension with the integer immediately below it, increased by one, is Proposition 2.13 of Iosue, Mooney, Ehrenberg and Gorshkov (2024).",
+      "motivation": "Iosue et al. asked whether a minimal-size two-design must be a group. This tiny example answers the literal question negatively while still being a subgroup coset.",
+      "statement": "In $P(\\mathbb T^2)$ (anchored maps $\\{0,1\\}\\to\\mathbb T$), the set $X=\\{(0,\\pi/3),(0,\\pi),(0,5\\pi/3)\\}$ has $3$ points and is a uniformly weighted two-design (defined as in c1 with $d=2$). Every uniformly weighted two-design in $P(\\mathbb T^2)$ has at least $d(d-1)+1=3$ points, so $X$ has minimal size. $X$ is a coset of a subgroup but is not itself a subgroup, since it does not contain $0$.",
+      "title": "A three-point minimal two-design in dimension two: a coset, not a subgroup"
+    },
+    "zh": {
+      "contribution": "该文直接验证这三个点构成二设计。其个数等于所引下界,故大小极小;且零不在其中,故不是子群。它是某个子群的陪集。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。下界(维数与比维数小一之数的乘积再加一)来自 Iosue、Mooney、Ehrenberg 与 Gorshkov(2024)的命题 2.13。",
+      "motivation": "Iosue 等人问极小二设计是否必为群。这个小例子对字面问题给出否定回答,同时它仍是子群的陪集。",
+      "statement": "在 $P(\\mathbb T^2)$(锚定映射 $\\{0,1\\}\\to\\mathbb T$)中,集合 $X=\\{(0,\\pi/3),(0,\\pi),(0,5\\pi/3)\\}$ 有 $3$ 个点,是均匀加权二设计(定义同 c1,$d=2$)。$P(\\mathbb T^2)$ 中任何均匀加权二设计至少有 $d(d-1)+1=3$ 个点,因此 $X$ 的大小是极小的。$X$ 是某个子群的陪集,但自身不是子群,因为它不含 $0$。",
+      "title": "二维中三点的极小二设计:是陪集但不是子群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053743-DE54-AThreePointMinimalTwoDesignInDimensionTwoACosetNotASubgroup",
+  "review_scope": {
+    "boundary_cases": "Minimality bound attained with equality.",
+    "correspondence": {
+      "conclusion": "$|X|=3$; $X$ is a two-design; every two-design in $P(\\mathbb T^2)$ has at least 3 points; $X$ is a coset of a subgroup; $X$ is not a subgroup.",
+      "correspondence": "`X3` is exactly {(0,π/3),(0,π),(0,5π/3)}, and the target asserts it has 3 points, is a design, is a coset, and is not a subgroup. 'Of minimal size' is rendered as the explicit lower bound 3 ≤ |Y| for every anchored uniformly weighted 2-design Y in P(T^2), which is the source's cited bound d(d-1)+1 = 3 (one or two points cannot satisfy the moments, so the bound is true and attained). The conclusion is neither weaker nor stronger than the corollary's mathematical content.",
+      "definitions": "Two-design, subgroup, coset as in c1/c5 with $d=2$ (index $\\{0,1\\}$, anchor 0). Minimal size: no uniformly weighted two-design in $P(\\mathbb T^2)$ has fewer points (lower bound $d(d-1)+1=3$).",
+      "hypotheses": "None.",
+      "reviewer": "site-review-vHx-XTinrQIWgdnDhsf2ElDUUGH40HDur-Yc66CrJ38",
+      "scope": "Original curated target direct-fd29b6eab7bbd98b5b8a33df / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "In $P(\\mathbb T^2)$ (anchored maps $\\{0,1\\}\\to\\mathbb T$), the set $X=\\{(0,\\pi/3),(0,\\pi),(0,5\\pi/3)\\}$ has $3$ points and is a uniformly weighted two-design (defined as in c1 with $d=2$). Every uniformly weighted two-design in $P(\\mathbb T^2)$ has at least $d(d-1)+1=3$ points, so $X$ has minimal size. $X$ is a coset of a subgroup but is not itself a subgroup, since it does not contain $0$."
+    },
+    "dependencies": "Iosue et al. Proposition 2.13 (lower bound $d(d-1)+1$); c4.",
+    "domains": "Points are anchored maps $\\{0,1\\}\\to\\mathbb T$; $Y$ ranges over finite sets of such maps.",
+    "nonvacuity": "Concrete; $X$ itself witnesses the minimality bound is attained.",
+    "preparer": "site-publication-bf69f4de782cda1739c50e0cbc8979992a3e125f",
+    "reviewer": "site-review-vHx-XTinrQIWgdnDhsf2ElDUUGH40HDur-Yc66CrJ38",
+    "source_sha256": "e1a2699221589242ca5d7d4805c30e57579e57facfc05cd688ec646008e63a24",
+    "target_digest": "93a389eaa3ba20c8f1f5997e5b1550bbf9f4ded715546d138d5d0854e8452dde"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 180–184, 187",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The lower bound, namely the product of the dimension with the integer immediately below it, increased by one, is Proposition 2.13 of Iosue, Mooney, Ehrenberg and Gorshkov (2024).",
+    "revision": "bf69f4de782cda1739c50e0cbc8979992a3e125f",
+    "sha256": "e1a2699221589242ca5d7d4805c30e57579e57facfc05cd688ec646008e63a24"
+  },
+  "source_digest": "e1a2699221589242ca5d7d4805c30e57579e57facfc05cd688ec646008e63a24",
+  "sources": {
+    "README.md": {
+      "sha256": "e1a2699221589242ca5d7d4805c30e57579e57facfc05cd688ec646008e63a24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Complex\n\n/-- $e^{i\\theta}$ for $\\theta \\in \\mathbb T = \\mathbb R/(2\\pi\\mathbb Z)$. -/\nnoncomputable def ePhase (θ : Real.Angle) : ℂ := (Real.Angle.toCircle θ : ℂ)\n\n/-- Eq. (moment) of the note: a nonempty finite set `X` of phase functions is a uniformly\nweighted projective toric two-design. -/\ndef IsDesign2 {ι : Type} [Fintype ι] [DecidableEq ι] (X : Finset (ι → Real.Angle)) : Prop :=\n  X.Nonempty ∧ ∀ a₁ a₂ b₁ b₂ : ι,\n    (1 / (X.card : ℂ)) * ∑ φ ∈ X, ePhase (φ a₁ + φ a₂ - φ b₁ - φ b₂) =\n      if ({a₁, a₂} : Multiset ι) = {b₁, b₂} then 1 else 0\n\n/-- `X` is (the carrier of) an additive subgroup of the torus of phase functions. -/\ndef IsSubgroupSet {ι : Type} (X : Finset (ι → Real.Angle)) : Prop :=\n  ∃ H : AddSubgroup (ι → Real.Angle), (H : Set (ι → Real.Angle)) = ↑X\n\n/-- `X` is a coset $H + a$ of an additive subgroup $H$. -/\ndef IsCosetSet {ι : Type} (X : Finset (ι → Real.Angle)) : Prop :=\n  ∃ H : AddSubgroup (ι → Real.Angle), ∃ a : ι → Real.Angle,\n    (fun h => h + a) '' (H : Set (ι → Real.Angle)) = ↑X\n\nopen Classical in\n/-- The three points $(0,\\pi/3), (0,\\pi), (0,5\\pi/3)$ of $P(\\mathbb T^2)$. -/\nnoncomputable def X3 : Finset (Fin 2 → Real.Angle) :=\n  {![0, ((Real.pi / 3 : ℝ) : Real.Angle)], ![0, ((Real.pi : ℝ) : Real.Angle)],\n    ![0, ((5 * Real.pi / 3 : ℝ) : Real.Angle)]}\n\ndef wishpool_target_prop : Prop :=\n  X3.card = 3 ∧\n  IsDesign2 X3 ∧\n  -- minimal size: every uniformly weighted two-design in $P(\\mathbb T^2)$ has at least 3 points\n  (∀ Y : Finset (Fin 2 → Real.Angle), (∀ φ ∈ Y, φ 0 = 0) → IsDesign2 Y → 3 ≤ Y.card) ∧\n  IsCosetSet X3 ∧\n  ¬ IsSubgroupSet X3\n",
+    "state": "preparing",
+    "target_digest": "93a389eaa3ba20c8f1f5997e5b1550bbf9f4ded715546d138d5d0854e8452dde"
+  },
+  "target_id": "proposition"
+}
